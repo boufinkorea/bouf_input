@@ -1,0 +1,21 @@
+# fileorg 는 표준 라이브러리만으로도 동작합니다.
+#  - 문서/슬라이드/엑셀(docx/pptx/xlsx): zip+xml 폴백 파싱
+#  - 신형 한글(.hwpx): zip+xml 파싱
+#  - 구형 한글(.hwp): 내장 OLE(CFB) 리더로 파싱
+# 아래 패키지를 설치하면 정확도가 올라가거나 기능이 추가됩니다.
+
+# --- 텍스트 추출 정확도 향상(선택) ---
+python-docx>=1.1.0      # .docx 본문
+python-pptx>=0.6.23     # .pptx 슬라이드 텍스트
+openpyxl>=3.1.0         # .xlsx 셀 값
+pypdf>=4.0.0            # .pdf 텍스트
+olefile>=0.47           # .hwp 파싱(있으면 우선 사용, 없어도 내장 리더로 동작)
+
+# --- OCR(--ocr) 사용 시(선택) ---
+# 이미지/스캔 PDF에서 글자 인식. 별도로 Tesseract 엔진 설치 필요:
+#   Windows: https://github.com/UB-Mannheim/tesseract/wiki (설치 시 Korean 데이터 선택)
+#   macOS:   brew install tesseract tesseract-lang
+#   Linux:   apt install tesseract-ocr tesseract-ocr-kor
+pytesseract>=0.3.10     # Tesseract 파이썬 래퍼
+Pillow>=10.0.0          # 이미지 로딩
+PyMuPDF>=1.24.0         # 스캔 PDF 페이지 렌더링(스캔 PDF OCR 시)
