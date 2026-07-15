@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
 from .classify import Classification, classify_file
-from .config import KIND_BY_EXT, TEXT_EXTRACTABLE, Config
+from .config import IMAGE_EXTS, KIND_BY_EXT, TEXT_EXTRACTABLE, Config
 from .dedup import DuplicateGroup, find_duplicates
 from .extract import extract_text
 
@@ -94,12 +94,14 @@ def run(
     config: Config,
     dry_run: bool = True,
     keep_duplicates: bool = False,
+    ocr: bool = False,
     progress: Optional[ProgressFn] = None,
 ) -> Result:
     """정리 파이프라인 실행.
 
     dry_run=True 면 파일을 복사하지 않고 계획만 만든다.
     keep_duplicates=True 면 잉여 중복본도 '_중복파일' 폴더로 복사한다.
+    ocr=True 면 이미지/스캔 PDF에 OCR을 시도한다(느림).
     """
     def report(msg: str) -> None:
         if progress:
@@ -155,11 +157,16 @@ def run(
             continue
 
         # 대표(또는 유일) 파일: 내용 기반 분류
-        if ext in TEXT_EXTRACTABLE:
-            text = extract_text(p)
+        is_ocr_target = ocr and ext in IMAGE_EXTS
+        if ext in TEXT_EXTRACTABLE or is_ocr_target:
+            text = extract_text(p, ocr=ocr)
             cls: Classification = classify_file(p, text, config)
             if not text:
-                rec.note = "본문 추출 실패 → 파일명만으로 분류"
+                rec.note = (
+                    "OCR 텍스트 없음 → 파일명만으로 분류"
+                    if is_ocr_target
+                    else "본문 추출 실패 → 파일명만으로 분류"
+                )
         else:
             cls = Classification(config.uncategorized_name, 0.0, [])
             rec.note = "텍스트 추출 대상 아님"

@@ -36,6 +36,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="잉여 중복본도 '_중복파일' 폴더로 복사해 검토할 수 있게 한다.",
     )
     p.add_argument(
+        "--ocr", action="store_true",
+        help="이미지(jpg/png 등)와 스캔 PDF에 OCR을 시도한다. 느리며 Tesseract가 필요.",
+    )
+    p.add_argument(
         "--report-dir",
         help="CSV/HTML 리포트를 저장할 폴더 (기본: 출력 폴더)",
     )
@@ -60,6 +64,14 @@ def main(argv: list[str] | None = None) -> int:
     print(f"[fileorg] 원본: {source}")
     print(f"[fileorg] 출력: {output}")
     print(f"[fileorg] 규칙: {config_path} (카테고리 {len(config.categories)}개)")
+    if args.ocr:
+        from . import ocr as ocr_mod
+
+        if ocr_mod.available():
+            print(f"[fileorg] OCR: 사용 ({ocr_mod.backend_name()})")
+        else:
+            print("[fileorg] OCR: 요청됐지만 백엔드 없음 → 이미지는 파일명으로만 분류")
+            print("         (설치: pip install pytesseract Pillow + Tesseract 엔진, 한국어 데이터 'kor')")
     print("-" * 50)
 
     result = run(
@@ -68,6 +80,7 @@ def main(argv: list[str] | None = None) -> int:
         config=config,
         dry_run=dry_run,
         keep_duplicates=args.keep_duplicates,
+        ocr=args.ocr,
         progress=lambda m: print(f"  {m}"),
     )
 

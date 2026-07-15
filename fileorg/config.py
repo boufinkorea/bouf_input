@@ -17,6 +17,11 @@ TEXT_EXTRACTABLE = {
     ".hwp", ".hwpx",
 }
 
+# OCR(--ocr)이 켜졌을 때만 내용 분류 대상으로 삼는 이미지 확장자.
+IMAGE_EXTS = {
+    ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff", ".tif", ".webp",
+}
+
 # 문서 성격에 따른 대분류(파일 종류) 라벨. 내용 분류와 별개로 참고용.
 KIND_BY_EXT = {
     ".docx": "문서", ".doc": "문서", ".pdf": "문서", ".txt": "문서",
