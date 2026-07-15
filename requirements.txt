@@ -1,0 +1,6 @@
+# fileorg 는 표준 라이브러리만으로도 동작합니다(문서/슬라이드/엑셀은 zip+xml 폴백 파싱).
+# 아래 패키지를 설치하면 텍스트 추출 정확도가 올라갑니다(권장).
+python-docx>=1.1.0      # .docx 본문
+python-pptx>=0.6.23     # .pptx 슬라이드 텍스트
+openpyxl>=3.1.0         # .xlsx 셀 값
+pypdf>=4.0.0            # .pdf 텍스트

@@ -1,0 +1,50 @@
+{
+  "_comment": "내용 기반 분류 규칙. keywords 는 파일 본문/파일명에서 찾을 단어, weight 는 카테고리 가중치. 자유롭게 추가/수정하세요.",
+  "categories": [
+    {
+      "name": "재무_회계",
+      "weight": 1.0,
+      "keywords": ["예산", "결산", "회계", "재무", "손익", "매출", "매입", "세금계산서", "부가세", "정산", "지출", "수입", "invoice", "budget", "revenue", "expense", "balance", "accounting", "finance", "tax"]
+    },
+    {
+      "name": "인사_조직",
+      "weight": 1.0,
+      "keywords": ["인사", "채용", "면접", "이력서", "급여", "연봉", "근태", "휴가", "조직도", "평가", "직원", "resume", "recruit", "payroll", "hr", "onboarding", "performance review"]
+    },
+    {
+      "name": "영업_마케팅",
+      "weight": 1.0,
+      "keywords": ["영업", "마케팅", "제안서", "견적", "고객", "캠페인", "브랜드", "광고", "프로모션", "sales", "marketing", "proposal", "quote", "campaign", "customer", "lead", "crm"]
+    },
+    {
+      "name": "기획_전략",
+      "weight": 1.0,
+      "keywords": ["기획", "전략", "로드맵", "사업계획", "kpi", "목표", "비전", "시장분석", "planning", "strategy", "roadmap", "vision", "okr", "milestone"]
+    },
+    {
+      "name": "개발_기술",
+      "weight": 1.0,
+      "keywords": ["개발", "설계", "아키텍처", "api", "데이터베이스", "코드", "버그", "배포", "서버", "알고리즘", "develop", "architecture", "database", "deploy", "algorithm", "backend", "frontend", "spec"]
+    },
+    {
+      "name": "연구_보고서",
+      "weight": 1.0,
+      "keywords": ["연구", "논문", "실험", "분석", "결과", "보고서", "고찰", "참고문헌", "research", "paper", "experiment", "analysis", "report", "reference", "abstract", "conclusion"]
+    },
+    {
+      "name": "법무_계약",
+      "weight": 1.0,
+      "keywords": ["계약", "약관", "법무", "소송", "합의", "조항", "당사자", "위약금", "contract", "agreement", "legal", "clause", "nda", "terms", "liability"]
+    },
+    {
+      "name": "회의_일정",
+      "weight": 0.9,
+      "keywords": ["회의록", "회의", "안건", "일정", "미팅", "아젠다", "액션아이템", "meeting", "minutes", "agenda", "schedule", "action item", "follow-up"]
+    },
+    {
+      "name": "교육_매뉴얼",
+      "weight": 0.9,
+      "keywords": ["교육", "매뉴얼", "가이드", "튜토리얼", "사용법", "안내", "설명서", "manual", "guide", "tutorial", "how to", "training", "handbook"]
+    }
+  ]
+}
